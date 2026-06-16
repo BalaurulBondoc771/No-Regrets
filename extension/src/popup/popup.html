@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="hd">
+    <span class="logo">NR</span>
+    <div>
+      <div class="hd-title">No Regrets</div>
+      <div class="hd-sub">risc de regret la achiziție</div>
+    </div>
+  </div>
+
+  <div class="content">
+    <button id="btn-pyramid" class="big">
+      <span class="big-ic">🔺</span>
+      <span><b>Piramida importanței</b><small>Cât de necesar e ce cumperi</small></span>
+    </button>
+    <button id="btn-estimate" class="big">
+      <span class="big-ic">🧮</span>
+      <span><b>Estimare rapidă</b><small>Testează un preț manual</small></span>
+    </button>
+
+    <div class="sep"></div>
+
+    <label class="switch">
+      <span>Pop-up estimare la „Adaugă în coș"</span>
+      <input type="checkbox" id="t-cart" />
+      <span class="track"></span>
+    </label>
+    <label class="switch">
+      <span>Quiz de verificare la checkout</span>
+      <input type="checkbox" id="t-quiz" />
+      <span class="track"></span>
+    </label>
+    <label class="switch">
+      <span>Extensie activă</span>
+      <input type="checkbox" id="t-enabled" />
+      <span class="track"></span>
+    </label>
+
+    <div class="sep"></div>
+
+    <div class="summary" id="summary"></div>
+    <button id="btn-settings" class="link">Setări complete (venit, buget, ore) →</button>
+    <div class="priv">🔒 Totul e calculat local, pe calculatorul tău.</div>
+  </div>
+
+  <script src="../config/content.js"></script>
+  <script src="../core/storage.js"></script>
+  <script src="../core/scoring.js"></script>
+  <script src="../core/model_loader.js"></script>
+  <script src="../core/llm.js"></script>
+  <script src="../ui/components.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

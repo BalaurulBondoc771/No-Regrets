@@ -1,0 +1,55 @@
+{
+  "manifest_version": 3,
+  "name": "No Regrets — risc de regret la achiziție",
+  "version": "1.0.0",
+  "description": "Estimează probabilistic dacă vei regreta o achiziție — direct în coș, înainte să cumperi. 100% local.",
+  "icons": {
+    "16": "assets/icon16.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "action": {
+    "default_title": "No Regrets",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "assets/icon16.png",
+      "48": "assets/icon48.png",
+      "128": "assets/icon128.png"
+    }
+  },
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  },
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://api.openai.com/*",
+    "https://api.anthropic.com/*",
+    "https://generativelanguage.googleapis.com/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "run_at": "document_idle",
+      "all_frames": false,
+      "js": [
+        "src/config/content.js",
+        "src/core/storage.js",
+        "src/core/scoring.js",
+        "src/core/model_loader.js",
+        "src/core/llm.js",
+        "src/ui/components.js",
+        "src/content/detector.js"
+      ]
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["src/ui/overlay.css", "src/model/lgbm_model.js", "assets/icon128.png"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

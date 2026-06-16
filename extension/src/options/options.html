@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>No Regrets — Setări</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="hd">
+      <span class="logo">NR</span>
+      <div>
+        <h1>No Regrets — Setări</h1>
+        <p>Totul se salvează local, pe calculatorul tău. Nimic nu pleacă în afară. 🔒</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <h2>Comportament</h2>
+      <label class="switch"><span>Extensie activă</span><input type="checkbox" id="enabled" /><span class="track"></span></label>
+      <label class="switch"><span>Pop-up estimare la „Adaugă în coș"</span><input type="checkbox" id="showEstimateOnAddToCart" /><span class="track"></span></label>
+      <label class="switch"><span>Quiz de verificare la checkout</span><input type="checkbox" id="showQuizOnCheckout" /><span class="track"></span></label>
+    </section>
+
+    <section class="card">
+      <h2>Venit & ore de muncă</h2>
+      <p class="hint">Folosite pentru a calcula câte <b>ore de muncă</b> costă un produs și presiunea pe venit.</p>
+      <div class="grid">
+        <label class="field"><span>Monedă</span><input type="text" id="currency" /></label>
+        <label class="field"><span>Venit lunar net</span><input type="number" id="monthlyIncome" min="0" step="50" /></label>
+        <label class="field"><span>Cheltuieli fixe lunare</span><input type="number" id="fixedExpenses" min="0" step="50" /></label>
+        <label class="field"><span>Ore lucrate / lună</span><input type="number" id="monthlyWorkHours" min="1" step="1" /></label>
+        <label class="field"><span>Salariu net / oră (0 = auto)</span><input type="number" id="netHourlyWage" min="0" step="1" /></label>
+        <label class="field"><span>Ore de muncă / zi</span><input type="number" id="hoursPerDay" min="1" step="1" /></label>
+      </div>
+      <div class="preview" id="preview"></div>
+    </section>
+
+    <section class="card">
+      <h2>Buget lunar pe categorii</h2>
+      <p class="hint">Cât aloci lunar fiecărei categorii. Estimarea compară prețul cu aceste valori.</p>
+      <div class="grid" id="budgets"></div>
+    </section>
+
+    <section class="card">
+      <h2>Analiză AI (opțional) ✨</h2>
+      <p class="hint">Reanalizează achiziția cu un model AI, folosind <b>cheia ta</b>. Scorul determinist se
+        îmbină 50/50 cu evaluarea AI (ca în arhitectura AI2 hibrid). Datele (preț, categorie, factori)
+        se trimit către provider <b>doar când apeși „Reanalizează cu AI"</b> în pop-up. Cheia rămâne local.</p>
+      <label class="switch"><span>Activează reanaliza AI</span><input type="checkbox" id="llmEnabled" /><span class="track"></span></label>
+      <div class="grid">
+        <label class="field"><span>Provider</span>
+          <select id="llmProvider">
+            <option value="openai">OpenAI (GPT)</option>
+            <option value="anthropic">Anthropic (Claude)</option>
+            <option value="gemini">Google (Gemini)</option>
+          </select>
+        </label>
+        <label class="field"><span>Model (gol = implicit, editabil)</span><input type="text" id="llmModel" placeholder="gpt-4o-mini" /></label>
+      </div>
+      <label class="field" style="margin-top:12px"><span>Cheie API</span><input type="password" id="llmApiKey" placeholder="cheia ta secretă (sk-…, etc.)" autocomplete="off" spellcheck="false" /></label>
+      <div class="actions" style="margin-top:14px">
+        <button id="test-key" class="btn soft" type="button">Testează cheia</button>
+        <span id="llm-status" class="toast"></span>
+      </div>
+      <p class="hint" style="margin-top:12px">⚠️ Activând opțiunea, detaliile achiziției pleacă spre providerul ales (OpenAI/Anthropic/Google).
+        Nu introduce informații pe care nu vrei să le trimiți. Costul apelurilor e suportat de contul tău la provider.</p>
+    </section>
+
+    <div class="actions">
+      <button id="save" class="btn primary">Salvează</button>
+      <button id="reset" class="btn soft">Resetează la implicit</button>
+      <span id="toast" class="toast"></span>
+    </div>
+
+    <p class="foot">Întrebările quiz-ului și treptele piramidei se editează în fișierul
+      <code>src/config/content.js</code>.</p>
+  </div>
+
+  <script src="../config/content.js"></script>
+  <script src="../core/storage.js"></script>
+  <script src="../core/scoring.js"></script>
+  <script src="../core/llm.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>

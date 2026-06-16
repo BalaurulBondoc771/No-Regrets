@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(git -C \"c:\\\\Users\\\\Calin\\\\Documents\\\\Claude\\\\Projects\\\\No Regrets\" status)",
+      "PowerShell(if \\($?\\) { \"---REPO EXISTS---\" } else { \"---NO REPO---\" })",
+      "PowerShell(git config --global user.name)",
+      "PowerShell(git config --global user.email)",
+      "PowerShell($r = git ls-remote https://github.com/BalaurulBondoc771/No-Regrets 2>&1; \"$r\")",
+      "PowerShell(Get-ChildItem \"c:\\\\Users\\\\Calin\\\\Documents\\\\Claude\\\\Projects\\\\No Regrets\" -Recurse -Directory -Force | Where-Object { $_.Name -in @\\('node_modules','.venv','venv','dist','build','out','__pycache__','.next'\\) } | Select-Object FullName | Format-Table -AutoSize; \"---\"; Get-ChildItem \"c:\\\\Users\\\\Calin\\\\Documents\\\\Claude\\\\Projects\\\\No Regrets\" -Recurse -File -Force | Measure-Object -Property Length -Sum | ForEach-Object { \"Total files: $\\($_.Count\\), Size MB: $\\([math]::Round\\($_.Sum/1MB,1\\)\\)\" })",
+      "PowerShell(\"---EXT---\")",
+      "PowerShell(\"---TOP FILES---\")"
+    ]
+  }
+}
